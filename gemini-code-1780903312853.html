@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapCut Challenge: Time Travelers</title>
+    <style>
+        :root {
+            --bg-dark: #080b11;
+            --card-bg: #111827;
+            --accent-blue: #2563eb;
+            --accent-purple: #7c3aed;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --text-light: #f9fafb;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px solid var(--accent-purple);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.2);
+        }
+
+        .challenge-badge {
+            background: var(--accent-purple);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Briefing & Requirements Grid */
+        .grid-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #1f2937;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .brief-card::before { background-color: var(--accent-blue); }
+        .req-card::before { background-color: var(--accent-amber); }
+        .props-card::before { background-color: var(--accent-green); }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .brief-card h2 { color: var(--accent-blue); }
+        .req-card h2 { color: var(--accent-amber); }
+        .props-card h2 { color: var(--accent-green); }
+
+        .meta-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #080b11;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #111827;
+        }
+
+        .meta-label {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .meta-value {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .role-row {
+            background: #080b11;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #1f2937;
+        }
+
+        .role-title {
+            color: var(--accent-blue);
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .role-desc {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .rules-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .rules-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .rules-list li::before {
+            content: '☑';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .req-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .req-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .req-item {
+            background: #080b11;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border: 1px solid #111827;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .req-item::before {
+            content: '✓';
+            color: var(--accent-amber);
+            font-weight: bold;
+        }
+
+        .req-item.compulsory::before {
+            content: '🔥';
+        }
+
+        /* Story Summary Block */
+        .summary-box {
+            background: linear-gradient(90deg, #111827 0%, #080b11 100%);
+            border-left: 5px solid var(--accent-purple);
+            padding: 25px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .summary-box h2 {
+            color: var(--accent-purple);
+            margin-bottom: 10px;
+        }
+
+        .summary-box p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+
+        /* Props Section */
+        .props-card {
+            margin-bottom: 40px;
+        }
+
+        /* Timeline / Timeline Scenes */
+        .timeline-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .timeline-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-purple);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .scene-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #1f2937;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .scene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid #1f2937;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .scene-number {
+            font-size: 0.85rem;
+            font-weight: 800;
+            background: var(--accent-purple);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+
+        .scene-location {
+            font-size: 0.85rem;
+            color: var(--accent-amber);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(245, 158, 11, 0.1);
+            padding: 4px 12px;
+            border-radius: 50px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .scene-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            width: 100%;
+        }
+
+        .scene-body {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .scene-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .action-block h4, .editing-block h4 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-block h4 { color: #60a5fa; }
+        .editing-block h4 { color: #a78bfa; }
+
+        .action-text {
+            background: #080b11;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+            color: #e2e8f0;
+            font-size: 1.05rem;
+            height: calc(100% - 32px);
+        }
+
+        .action-text p {
+            margin-bottom: 10px;
+        }
+        .action-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .editing-list {
+            list-style: none;
+            background: #080b11;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #111827;
+        }
+
+        .editing-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+        .editing-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .editing-list li::before {
+            content: '🎬';
+            position: absolute;
+            left: 0;
+            top: 1px;
+            font-size: 0.9rem;
+        }
+
+        .editing-list li.caption-item {
+            color: var(--accent-amber);
+            font-weight: bold;
+        }
+        .editing-list li.caption-item::before {
+            content: '💬';
+        }
+
+        /* Funny Editing Tips */
+        .funny-tips-box {
+            background: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
+            border: 1px solid var(--accent-purple);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        .funny-tips-box h2 {
+            color: #a78bfa;
+        }
+        .tips-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+        @media (max-width: 768px) {
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .tip-card {
+            background: #080b11;
+            padding: 15px;
+            border-radius: 10px;
+            border-top: 3px solid var(--accent-blue);
+        }
+        .tip-card h4 {
+            color: var(--accent-amber);
+            margin-bottom: 8px;
+        }
+
+        /* Footer / Message Box */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 20px;
+            margin-top: 40px;
+            border: 1px solid #111827;
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.05);
+        }
+
+        .final-message-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .quote-box {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.4;
+            background: linear-gradient(to right, #3b82f6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="challenge-badge">CapCut Movie Challenge</div>
+        <h1>Time Travelers</h1>
+    </header>
+
+    <div class="grid-two-col">
+        <div class="card brief-card">
+            <h2><i>⏱</i> Briefing</h2>
+            
+            <div class="meta-info">
+                <span class="meta-label">Video Length:</span>
+                <span class="meta-value">1:30 - 2:00 min</span>
+            </div>
+
+            <h3 style="font-size: 1rem; margin-bottom: 5px; color: #cbd5e1;">Team Role Designation</h3>
+            <div class="badge-container">
+                <div class="role-row">
+                    <div class="role-title">🎬 Director / Actor</div>
+                    <div class="role-desc">Controls storyline flow, era changes, and scene timing.</div>
+                </div>
+                <div class="role-row">
+                    <div class="role-title">📸 Cameraman / Actor</div>
+                    <div class="role-desc">Films creatively using high/low angles and appears in selected eras.</div>
+                </div>
+                <div class="role-row">
+                    <div class="role-title">💻 Editor / Actor</div>
+                    <div class="role-desc">Creates the final video using CapCut time-travel distortion filters.</div>
+                </div>
+                <div class="role-row">
+                    <div class="role-title">🎭 Actors</div>
+                    <div class="role-desc">Bring the prehistoric, retro, and futuristic timelines to life with high energy.</div>
+                </div>
+            </div>
+
+            <h3 style="font-size: 1rem; margin-top: 15px; color: #cbd5e1;">Participation Rules</h3>
+            <ul class="rules-list">
+                <li>Every team member must appear on camera across different eras.</li>
+                <li>Every team member must have at least one prominent action, speaking, or reaction role per timeline.</li>
+                <li>Everyone must participate simultaneously in the final present-day timeline reset.</li>
+            </ul>
+        </div>
+
+        <div class="card req-card">
+            <h2><i>🎥</i> Mandatory Requirements</h2>
+            <div class="req-grid">
+                <div class="req-item compulsory">Movie Title at Beginning (Within first 5 seconds)</div>
+                <div class="req-item compulsory">Main Story Captions (Followable without sound)</div>
+                <div class="req-item compulsory">Ending Message in final scene</div>
+                <div class="req-item compulsory">Outdoor Filming (Majority of scenes)</div>
+                <div class="req-item compulsory">Multiple Outdoor Sceneries</div>
+                <div class="req-item">Team Name / Team Logo</div>
+                <div class="req-item">Background Music</div>
+                <div class="req-item">Minimum 3 Transitions</div>
+                <div class="req-item">Sound Effects</div>
+                <div class="req-item">Every Team Member Must Appear On Screen</div>
+                <div class="req-item">At Least One Team Member Must Edit Using CapCut</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary-box">
+        <h2>The Core Plot</h2>
+        <p>
+            A high-tech team building session goes completely haywire when a broken time machine accidentally malfunctions and flings the entire team across random historical eras. In order to escape the temporal loop and find their way back home, they must cooperate across different dimensions, adapt to crazy new rules, and complete video challenges in every single timeline before time completely runs out.
+        </p>
+    </div>
+
+    <div class="card props-card">
+        <h2><i>🛎️</i> Optional Hotel Props</h2>
+        <p style="color: #cbd5e1;">
+            Participants may use hotel facilities and items responsibly. All items must be returned in good condition after filming.
+        </p>
+    </div>
+
+    <h3 class="timeline-title">5-Scene Storyline</h3>
+
+    <div class="scene-card">
+        <div class="scene-header">
+            <div>
+                <span class="scene-number">Scene 1</span>
+                <span class="scene-location">Hotel Lobby / Outdoor Corridor</span>
+                <h3 class="scene-title">The Turbulence Malfunction</h3>
+            </div>
+        </div>
+        <div class="scene-body">
+            <div class="action-block">
+                <h4>🎬 Action</h4>
+                <div class="action-text">
+                    <p>The team gathers around a smartphone "time machine." Suddenly, it glitches.</p>
+                    <p>Teammates get "thrown" in different directions dramatically, overacting like they are flying through intense atmospheric turbulence.</p>
+                </div>
+            </div>
+            <div class="editing-block">
+                <h4>✨ CapCut Effects</h4>
+                <ul class="editing-list">
+                    <li>⚡ Glitch Filter & Shake Effect</li>
+                    <li>🎵 Sci-Fi Laser Sound Effect</li>
+                    <li class="caption-item">Caption: "SYSTEM ERROR..." "TEMPORAL RIFT ACTIVATED!"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="scene-card">
+        <div class="scene-header">
+            <div>
+                <span class="scene-number">Scene 2</span>
+                <span class="scene-location">Hotel Garden / Bushes</span>
+                <h3 class="scene-title">The Dinosaur Era</h3>
+            </div>
+        </div>
+        <div class="scene-body">
+            <div class="action-block">
+                <h4>🎬 Action</h4>
+                <div class="action-text">
+                    <p>The team wakes up in the prehistoric era.</p>
+                    <p>One teammate volunteers to be the "dinosaur," chasing everyone else through the garden in exaggerated, ultra-dramatic slow motion.</p>
+                </div>
+            </div>
+            <div class="editing-block">
+                <h4>✨ CapCut Effects</h4>
+                <ul class="editing-list">
+                    <li>⚡ Speed Ramping (Smooth Slow-Mo)</li>
+                    <li>⚡ Earth Shake Filter</li>
+                    <li>🎵 Heavy T-Rex Stomp Sound Effects</li>
+                    <li class="caption-item">Caption: "YEAR: 65,000,000 B.C." "RUN FOR YOUR LIVES!"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="scene-card">
+        <div class="scene-header">
+            <div>
+                <span class="scene-number">Scene 3</span>
+                <span class="scene-location">Outdoor Courtyard / Poolside</span>
+                <h3 class="scene-title">1980s Disco World</h3>
+            </div>
+        </div>
+        <div class="scene-body">
+            <div class="action-block">
+                <h4>🎬 Action</h4>
+                <div class="action-text">
+                    <p>The timeline shifts to a retro disco party.</p>
+                    <p>The team engages in a wild dance battle, but there is a twist: whenever the camera zooms in, everyone must instantly freeze in an awkward dance pose.</p>
+                </div>
+            </div>
+            <div class="editing-block">
+                <h4>✨ CapCut Effects</h4>
+                <ul class="editing-list">
+                    <li>⚡ Retro 80s Filter</li>
+                    <li>⚡ Smart Zoom</li>
+                    <li>🎵 Vinyl Scratch Sound Effect</li>
+                    <li class="caption-item">Caption: "YEAR: 1985..." "DANCE FOR SURVIVAL."</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="scene-card">
+        <div class="scene-header">
+            <div>
+                <span class="scene-number">Scene 4</span>
+                <span class="scene-location">Modern Glass Building Exterior / Balcony</span>
+                <h3 class="scene-title">Futuristic AI World</h3>
+            </div>
+        </div>
+        <div class="scene-body">
+            <div class="action-block">
+                <h4>🎬 Action</h4>
+                <div class="action-text">
+                    <p>The team enters the year 3000. Everyone transforms into robots that start glitching, twitching, and hilariously copying a random teammate's weirdest real-life movements.</p>
+                </div>
+            </div>
+            <div class="editing-block">
+                <h4>✨ CapCut Effects</h4>
+                <ul class="editing-list">
+                    <li>⚡ Cyberpunk Light Effect</li>
+                    <li>🎵 Robot Voice Changer</li>
+                    <li>🎵 Error Alarm SFX</li>
+                    <li class="caption-item">Caption: "YEAR: 3000..." "AI COGNITIVE GLITCH DETECTED."</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="scene-card">
+        <div class="scene-header">
+            <div>
+                <span class="scene-number">Bonus Scene</span>
+                <span class="scene-location">Main Team Building Area</span>
+                <h3 class="scene-title">Return to the Present</h3>
+            </div>
+        </div>
+        <div class="scene-body">
+            <div class="action-block">
+                <h4>🎬 Action</h4>
+                <div class="action-text">
+                    <p>The time machine fixes itself, and the team breathes a sigh of relief back in the present day.</p>
+                    <p>However, they look over and realize one team member is still stuck acting completely like a caveman, trying to eat a rock.</p>
+                </div>
+            </div>
+            <div class="editing-block">
+                <h4>✨ CapCut Effects</h4>
+                <ul class="editing-list">
+                    <li>⚡ Bright Flash Transition</li>
+                    <li>⚡ Cartoon Question Marks</li>
+                    <li>🎵 Awkward Silence Crickets SFX</li>
+                    <li class="caption-item">Caption: "PRESENT DAY RESTORED." "WELL... ALMOST EVERYONE."</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="funny-tips-box">
+        <h2>🎬 Funny Editing Moments</h2>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <h4>Prehistoric Chase</h4>
+                <p>Sync the dinosaur roars with high-pitched funny screams from the actors.</p>
+            </div>
+            <div class="tip-card">
+                <h4>Disco Zoom</h4>
+                <p>Use sudden extreme close-ups on frozen, sweaty faces with dramatic classical music overlay.</p>
+            </div>
+            <div class="tip-card">
+                <h4>AI Glitch</h4>
+                <p>Loop an actor’s glitching movement 3 times consecutively using the reverse/forward effect.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="final-message-title">Ending Message</div>
+        <div class="quote-box">
+            “Change Happens. Strong Teams Adapt.”
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>
